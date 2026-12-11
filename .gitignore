@@ -8,8 +8,11 @@ email_system/
 node_modules/
 dist/
 .vscode/
+dank-vapes-latest/
+vendor/
 
 # Ignore all files with a specific extension
 *.log
 *.txt
 *.tmp
+*.zip

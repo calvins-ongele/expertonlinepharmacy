@@ -114,8 +114,8 @@
                                             <tr>
                                                 <td><?= $i ?></td>
                                                 <td><?= strtoupper($row['title']) ?> </td>
-                                                <td><a href='#' rel='<?= $row['id'] ?>' data='<?= json_encode($row) ?>'
-                                                 class='badge badge-success editcontent'>Edit</a> </td>
+                                                <td><a href='#' rel='<?= $row['id'] ?>' onclick="editCategory(`<?= htmlspecialchars(json_encode($row)) ?>`)" 
+                                                 class='badge badge-success editcontentx'>Edit</a> </td>
                                                 <td><a href='#' rel='<?= $row['id'] ?>' url='manage_categories' class='badge badge-danger delItem'>Delete</a> </td>
                                             </tr>
                                         <?php } ?>
@@ -220,6 +220,19 @@
                 return;
             }
         });
+
+        function editCategory(data) {
+            const parsedData = JSON.parse(data);
+            document.querySelector('.fileContainer label').textContent = "Category Image (Optional)";
+            document.querySelector('.fileContainer input').removeAttribute('required');
+            document.querySelector('input[name="action"]').value = "update";
+            document.querySelector('input[name="id"]').value = parsedData.id ?? "";
+            document.querySelector('input[name="title"]').value = parsedData.title ?? "";
+            document.querySelector('input[name="keyphrase"]').value = parsedData.keyphrase ?? ""; 
+            document.querySelector('input[name="oneline"]').value = parsedData.quote_desc ?? "";
+            document.querySelector('textarea[name="meta_description"]').value = parsedData.meta_description ?? ""; 
+            editor.set(parsedData.content ?? ""); 
+        }
 
         const table = document.getElementById('myTable');
 

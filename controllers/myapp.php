@@ -20,6 +20,7 @@ class MyApp extends Controller {
 	public function send_verify_email_phone(){ $this->model->send_verify_email_phone(); }
 	public function verify_email_phone(){ $this->model->verify_email_phone(); } 
 	public function peace(){ echo json_encode(['error'=>'', 'msg'=>'' ]);  } 
+	public function manage_categories(){ $this->model->manage_categories(); }
  
     public function eventpdf() {
         $this->model->eventpdf();
